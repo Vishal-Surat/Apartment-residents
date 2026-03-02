@@ -7,11 +7,12 @@ const {
     getDashboardSummary
 } = require('../controllers/orderController');
 const auth = require('../middleware/auth');
+const { validateOrder } = require('../middleware/validator');
 
 // Protected routes (require Admin login)
 router.use(auth);
 
-router.post('/', createOrder);
+router.post('/', validateOrder, createOrder);
 router.get('/', getOrders);
 router.patch('/:id', updateOrderStatus);
 router.get('/summary', getDashboardSummary);
